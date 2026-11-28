@@ -46,10 +46,10 @@ stages:
     when: {
       not: { 
         tcp_distance: {
-          arm: franka_emika_panda,
+          arm: arm,
           object: red_cup,
           yaw_deg: null,
-          min_dist: 0.1,
+          min_dist: 0.15,
         }
       }
     }

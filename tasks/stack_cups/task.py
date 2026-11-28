@@ -59,11 +59,3 @@ class StackCupsTask(DeclarativeTask):
         d = data.xpos[up] - data.xpos[lo]
         return bool(np.all(np.abs(d[:2]) <= S["tol_xy"]) and S["dz"][0] <= d[2] <= S["dz"][1])
 
-    def stage_flags(self, model, data) -> np.ndarray:
-        """Stage k: cup k+1 sits in cup k, and every cup below is stacked too."""
-        flags = np.zeros(len(self.stage_names), bool)
-        for k in range(len(flags)):
-            if not self.cups_stacked(data, self.cups[k], self.cups[k + 1]):
-                break
-            flags[k] = True
-        return flags
